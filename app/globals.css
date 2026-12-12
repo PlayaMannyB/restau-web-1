@@ -1,0 +1,67 @@
+/* Tailwind layers: base = resets/typography, components = reusable classes, utilities = one-off helpers */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply box-border;
+  }
+  html {
+    @apply bg-body scroll-smooth;
+  }
+  body {
+    @apply font-poppins bg-body text-black tracking-[0.2px] antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-lora font-bold;
+    text-wrap: balance;
+  }
+  h1 {
+    @apply text-[40px] leading-[1.16] md:text-[54px] xl:text-[62px] xl:leading-[1.18];
+  }
+  h2 {
+    @apply text-[28px] leading-[1.25] md:text-[34px] xl:text-[38px] xl:leading-[1.24];
+  }
+  h3 {
+    @apply text-[20px] leading-[1.35];
+  }
+  p {
+    @apply text-black/75 leading-[1.75];
+  }
+  a {
+    @apply text-white hover:text-orange transition-colors duration-200 cursor-pointer;
+  }
+  label {
+    @apply text-white/85 text-xs tracking-[0.12em] uppercase font-medium block mb-2;
+  }
+  .active {
+    @apply text-orange-light;
+  }
+}
+
+/* Editorial Leaflet popup styling */
+.leaflet-popup-content-wrapper {
+  border-radius: 4px !important;
+  box-shadow: 0 18px 40px -12px rgba(12, 17, 26, 0.28) !important;
+  border: 1px solid #e2e6ec;
+  padding: 4px !important;
+}
+
+.leaflet-popup-content {
+  margin: 12px 14px !important;
+  font-family: var(--font-poppins), sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
